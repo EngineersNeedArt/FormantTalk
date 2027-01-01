@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FormantTalk</title>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header>
+    <h1>Formant<span>Talk</span></h1>
+    <p class="sub">A computer voice in the manner of 1984. Nothing here is recorded: every buzz, hiss and pop is calculated as you press Speak.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2><label for="text">English</label></h2>
+      <textarea id="text" rows="3" spellcheck="false">Hello. I am a computer, and I am very glad to be out of that bag.</textarea>
+      <div class="row">
+        <button id="speak" class="primary">▶ Speak</button>
+        <button id="stop" disabled>■ Stop</button>
+        <button id="download">Download WAV</button>
+        <span class="hint"><kbd>Return</kbd> speaks, <kbd>Shift</kbd>+<kbd>Return</kbd> starts a new line</span>
+      </div>
+      <div class="row opts">
+        <label>Rate
+          <span class="slider"><input id="rate" type="range" min="0.5" max="1.5" step="0.05"><span class="tick"></span></span>
+          <output></output></label>
+        <label>Pitch
+          <span class="slider"><input id="pitch" type="range" min="60" max="260" step="5"><span class="tick"></span></span>
+          <output></output></label>
+        <label title="How much the voice rises and falls. All the way down is a monotone.">Intonation
+          <span class="slider"><input id="intonation" type="range" min="0" max="2" step="0.1"><span class="tick"></span></span>
+          <output></output></label>
+        <button id="defaults" class="reset" type="button" hidden>↺ Defaults</button>
+        <label title="Rounds the sound to 256 levels, as the first Macintosh's sound hardware did. Adds a little grit.">
+          <input id="eight-bit" type="checkbox"> 8-bit sound</label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><label for="phonemes">Phonemes</label> <span class="hint">what Speak actually says; edit them to change the pronunciation</span></h2>
+      <textarea id="phonemes" rows="3" spellcheck="false" autocapitalize="characters"></textarea>
+      <div class="row">
+        <span id="problem" class="problem" role="status"></span>
+        <button id="revert" class="reset" type="button" hidden>↺ Back to the English text</button>
+      </div>
+      <div id="words" class="words" aria-hidden="true"></div>
+      <details>
+        <summary>Phoneme guide</summary>
+        <p class="hint">Put <code>/</code> between words. After a vowel, <code>1</code> marks the main stress and <code>2</code> a lighter one.
+          <code>,</code> pauses, <code>.</code> ends low, <code>?</code> ends high, <code>!</code> is livelier. Click a sound to hear it.</p>
+        <div id="guide" class="guide"></div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Try one</h2>
+      <div id="examples" class="examples"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
