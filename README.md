@@ -3,9 +3,11 @@
 Type English, hear a 1984-style computer voice. It's written in the spirit of MacinTalk, and uses no
 recorded sound: vowels, hisses and pops are all calculated.
 
+**Try it: <https://engineersneedart.com/FormantTalk/>**
+
 It isn't a clone. No code or tables come from MacinTalk or S.A.M.
 
-## Running it
+## Running it yourself
 
 Plain JavaScript, no dependencies. Browsers won't load modules from `file://`, so serve the folder:
 
